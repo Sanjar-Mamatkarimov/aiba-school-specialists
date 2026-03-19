@@ -20,8 +20,6 @@ INSTALLED_APPS = [
     'corsheaders',
     'ckeditor',
     'ckeditor_uploader',
-    'apps.users',
-    'apps.main',
 ]
 
 MIDDLEWARE = [
