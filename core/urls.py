@@ -27,8 +27,7 @@ urlpatterns = [
         ),
         name='redoc',
     ),
-    path('api/v1/users/', include('apps.users.urls')),
-    path('api/v1/main/', include('apps.main.urls')),
+    path('api/v1/news/', include('apps.news.urls')),
 ]
 
 if settings.DEBUG:
