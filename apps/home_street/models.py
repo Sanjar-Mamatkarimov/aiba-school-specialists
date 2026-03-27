@@ -53,7 +53,7 @@ class Home(models.Model):
 class Document(models.Model):
     title = models.CharField(max_length=255, verbose_name="Название")
     file = models.FileField(
-        upload_to="back_media/documents/",
+        upload_to="documents/",
         verbose_name="Файл"
     )
     order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
