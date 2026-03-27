@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     'ckeditor_uploader',
     'apps.users',
     'apps.home_street',
+    'apps.news',
 ]
 
 MIDDLEWARE = [

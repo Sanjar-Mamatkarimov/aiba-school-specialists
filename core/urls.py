@@ -11,13 +11,11 @@ from drf_spectacular.views import (
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/v1/', include('apps.home_street.urls')),
+    path('api/v1/home_street/', include('apps.home_street.urls')),
     path('api/v1/users/', include('apps.users.urls')),
-    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
-    path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
-    path('api/redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
+    path('schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
     path('swagger/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-root'),
-    path('redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc-root'),
 ]
 
 if settings.DEBUG:
