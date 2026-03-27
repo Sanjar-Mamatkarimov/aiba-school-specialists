@@ -25,6 +25,12 @@ from .views import (
     GalleryDetailView,
     HeaderFooterSettingsListCreateView,
     HeaderFooterSettingsDetailView,
+    DocumentListCreateView,
+    DocumentDetailView,
+    AdmissionConditionListCreateView,
+    AdmissionConditionDetailView,
+    AdmissionNoteListCreateView,
+    AdmissionNoteDetailView,
 )
 
 urlpatterns = [
@@ -52,4 +58,10 @@ urlpatterns = [
     path('gallery/<int:pk>/', GalleryDetailView.as_view(), name='gallery-detail'),
     path('header-footer-settings/', HeaderFooterSettingsListCreateView.as_view(), name='header-footer-settings-list'),
     path('header-footer-settings/<int:pk>/', HeaderFooterSettingsDetailView.as_view(), name='header-footer-settings-detail'),
+    path('documents/', DocumentListCreateView.as_view(), name='document-list'),
+    path('documents/<int:pk>/', DocumentDetailView.as_view(), name='document-detail'),
+    path('admission-conditions/', AdmissionConditionListCreateView.as_view(), name='admission-condition-list'),
+    path('admission-conditions/<int:pk>/', AdmissionConditionDetailView.as_view(), name='admission-condition-detail'),
+    path('admission-notes/', AdmissionNoteListCreateView.as_view(), name='admission-note-list'),
+    path('admission-notes/<int:pk>/', AdmissionNoteDetailView.as_view(), name='admission-note-detail'),
 ]

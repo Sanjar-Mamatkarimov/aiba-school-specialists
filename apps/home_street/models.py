@@ -48,6 +48,24 @@ class Home(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class Document(models.Model):
+    title = models.CharField(max_length=255, verbose_name="Название")
+    file = models.FileField(
+        upload_to="documents/",
+        verbose_name="Файл"
+    )
+    order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["order"]
+        verbose_name = "Документ"
+        verbose_name_plural = "Документы"
+
+    def __str__(self):
+        return self.title
     
     
 class About(models.Model):
@@ -151,3 +169,35 @@ class HeaderFooterSettings(models.Model):
         
     def __str__(self):
         return self.name
+
+
+class AdmissionCondition(models.Model):
+    title = models.CharField(max_length=255, verbose_name="Заголовок")
+    description = models.TextField(verbose_name="Описание")
+    number = models.PositiveIntegerField(verbose_name="Номер (1,2,3...)")
+    is_primary = models.BooleanField(
+        default=True,
+        verbose_name="Основной блок (фиолетовый / зелёный)"
+    )
+    order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
+
+    class Meta:
+        ordering = ["order"]
+        verbose_name = "Условие приёма"
+        verbose_name_plural = "Условия приёма"
+
+    def __str__(self):
+        return f"{self.number}. {self.title}"
+
+
+class AdmissionNote(models.Model):
+    text = models.TextField(verbose_name="Примечание")
+
+    class Meta:
+        verbose_name = "Примечание к условиям"
+        verbose_name_plural = "Примечания к условиям"
+
+    def __str__(self):
+        return self.text[:50]
+    
+    

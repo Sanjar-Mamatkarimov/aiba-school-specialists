@@ -9,12 +9,12 @@ from rest_framework.views import APIView
 
 from .models import (
     News, Menu, Settings, Home, About, AboutExtra,
-    Subject, SubjectSection, History, Review, Gallery, HeaderFooterSettings
+    Subject, SubjectSection, History, Review, Gallery, HeaderFooterSettings, Document, AdmissionCondition, AdmissionNote
 )
 from .serializers import (
     NewsSerializer, MenuSerializer, SettingsSerializer, HomeSerializer,
     AboutSerializer, AboutExtraSerializer, SubjectSerializer, SubjectSectionSerializer,
-    HistorySerializer, ReviewSerializer, GallerySerializer, HeaderFooterSettingsSerializer
+    HistorySerializer, ReviewSerializer, GallerySerializer, HeaderFooterSettingsSerializer, DocumentSerializer, AdmissionConditionSerializer, AdmissionNoteSerializer
 )
 
 
@@ -156,6 +156,42 @@ class HeaderFooterSettingsDetailView(generics.RetrieveUpdateDestroyAPIView):
     permission_classes = [AllowAny]
 
 
+class DocumentListCreateView(generics.ListCreateAPIView):
+    queryset = Document.objects.all()
+    serializer_class = DocumentSerializer
+    permission_classes = [AllowAny]
+
+
+class DocumentDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Document.objects.all()
+    serializer_class = DocumentSerializer
+    permission_classes = [AllowAny]
+
+
+class AdmissionConditionListCreateView(generics.ListCreateAPIView):
+    queryset = AdmissionCondition.objects.all()
+    serializer_class = AdmissionConditionSerializer
+    permission_classes = [AllowAny]
+
+
+class AdmissionConditionDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = AdmissionCondition.objects.all()
+    serializer_class = AdmissionConditionSerializer
+    permission_classes = [AllowAny]
+
+
+class AdmissionNoteListCreateView(generics.ListCreateAPIView):
+    queryset = AdmissionNote.objects.all()
+    serializer_class = AdmissionNoteSerializer
+    permission_classes = [AllowAny]
+
+
+class AdmissionNoteDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = AdmissionNote.objects.all()
+    serializer_class = AdmissionNoteSerializer
+    permission_classes = [AllowAny]
+
+
 class ModelSearchView(APIView):
     permission_classes = [AllowAny]
 
@@ -170,6 +206,9 @@ class ModelSearchView(APIView):
         'history': (History, HistorySerializer, ['title', 'description']),
         'review': (Review, ReviewSerializer, ['name', 'text']),
         'gallery': (Gallery, GallerySerializer, ['title', 'description']),
+        'document': (Document, DocumentSerializer, ['title']),
+        'admissioncondition': (AdmissionCondition, AdmissionConditionSerializer, ['title', 'description']),
+        'admissionnote': (AdmissionNote, AdmissionNoteSerializer, ['text']),
     }
 
     @staticmethod

@@ -1,7 +1,7 @@
 from rest_framework import serializers
 from .models import (
     News, Menu, Settings, Home, About, AboutExtra,
-    Subject, SubjectSection, History, Review, Gallery, HeaderFooterSettings
+    Subject, SubjectSection, History, Review, Gallery, HeaderFooterSettings, Document, AdmissionCondition, AdmissionNote
 )
 
 
@@ -75,3 +75,21 @@ class HeaderFooterSettingsSerializer(serializers.ModelSerializer):
     class Meta:
         model = HeaderFooterSettings
         fields = ['id', 'name', 'logo', 'instagram_url', 'faacebook_url', 'working_hours', 'address', 'views_counter', 'map_iframe']
+
+
+class DocumentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Document
+        fields = ['id', 'title', 'file', 'order', 'created_at']
+
+
+class AdmissionConditionSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AdmissionCondition
+        fields = ['id', 'title', 'description', 'number', 'is_primary', 'order']
+
+
+class AdmissionNoteSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AdmissionNote
+        fields = ['id', 'text']

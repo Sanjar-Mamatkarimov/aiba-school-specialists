@@ -1,7 +1,7 @@
 from django.contrib import admin
 from .models import (
     News, Menu, Settings, Home, About, AboutExtra,
-    Subject, SubjectSection, History, Review, Gallery, HeaderFooterSettings
+    Subject, SubjectSection, History, Review, Gallery, HeaderFooterSettings, Document, AdmissionCondition, AdmissionNote
 )
 
 
@@ -81,3 +81,24 @@ class GalleryAdmin(admin.ModelAdmin):
 class HeaderFooterSettingsAdmin(admin.ModelAdmin):
     list_display = ('id', 'name', 'working_hours', 'address')
     search_fields = ('name', 'address')
+
+
+@admin.register(Document)
+class DocumentAdmin(admin.ModelAdmin):
+    list_display = ('id', 'title', 'order', 'created_at')
+    search_fields = ('title',)
+    ordering = ('order',)
+
+
+@admin.register(AdmissionCondition)
+class AdmissionConditionAdmin(admin.ModelAdmin):
+    list_display = ('id', 'number', 'title', 'is_primary', 'order')
+    search_fields = ('title', 'description')
+    ordering = ('order',)
+    list_filter = ('is_primary',)
+
+
+@admin.register(AdmissionNote)
+class AdmissionNoteAdmin(admin.ModelAdmin):
+    list_display = ('id', 'text')
+    search_fields = ('text',)
