@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     'apps.users',
     'apps.home_street',
     'apps.news',
+    'apps.about',
 ]
 
 MIDDLEWARE = [
