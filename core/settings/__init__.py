@@ -11,6 +11,7 @@ def _load(module_name: str) -> None:
 
 for _m in (
     'base',
+    'site',
     'auth',
     'i18n',
     'static_files',
