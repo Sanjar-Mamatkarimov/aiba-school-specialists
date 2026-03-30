@@ -1,3 +1,5 @@
+from .site import SITE_DISPLAY_NAME, SITE_PUBLIC_DESCRIPTION_RU
+
 REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
@@ -14,8 +16,8 @@ REST_FRAMEWORK = {
 }
 
 SPECTACULAR_SETTINGS = {
-    'TITLE': 'AIBA Landing API',
-    'DESCRIPTION': 'API для одностраничного сайта Араванской Илим Билим Академии',
+    'TITLE': f'{SITE_DISPLAY_NAME} API',
+    'DESCRIPTION': SITE_PUBLIC_DESCRIPTION_RU,
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': True,
     'COMPONENT_SPLIT_REQUEST': True,
@@ -32,14 +34,4 @@ SPECTACULAR_SETTINGS = {
         'partial_update': 'patch',
         'destroy': 'delete',
     },
-    'APPEND_COMPONENTS': {
-        'securitySchemes': {
-            'Bearer': {
-                'type': 'http',
-                'scheme': 'bearer',
-                'bearerFormat': 'JWT',
-            }
-        }
-    },
-    'SECURITY': [],
 }
