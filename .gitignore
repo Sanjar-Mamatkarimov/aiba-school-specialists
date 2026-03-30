@@ -1,2 +1,26 @@
-venv/
+# Секреты и база
+.env
+db.sqlite3
 back_media/
+
+# Миграции (оставляем только структуру папок)
+**/migrations/*.py
+!**/migrations/__init__.py
+**/migrations/__pycache__/
+
+# Кэш Python
+**/__pycache__/
+*.py[cod]
+*$py.class
+
+# Виртуальное окружение
+venv/
+.venv/
+env/
+.env/
+
+# IDE и лишнее
+.vscode/
+.idea/
+*.egg-info/
+.DS_Store
