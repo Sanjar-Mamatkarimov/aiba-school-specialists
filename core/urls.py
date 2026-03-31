@@ -17,6 +17,8 @@ urlpatterns = [
     path('redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
     path('swagger/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-root'),
     path('api/about/', include('apps.about.urls')),
+    path('api/news/', include('apps.news.urls')),
+    path('api/specialists/', include('apps.specialists.urls')),
 ]
 
 if settings.DEBUG:
